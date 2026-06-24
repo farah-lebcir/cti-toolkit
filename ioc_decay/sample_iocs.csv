@@ -1,0 +1,8 @@
+type,value,score,feed,first_seen
+ip,185.220.101.1,87,abuseipdb,2023-01-15
+ip,91.109.190.12,92,misp,2022-06-10
+url,http://malware-payload.net/stage2.exe,95,urlhaus,2022-03-01
+url,https://darkpayload.io/files/loader.bin,78,urlhaus,2024-10-20
+domain,evil-c2.net,82,misp,2023-01-20
+domain,darkpayload.io,74,misp,2024-11-05
+malware,bd22ac4b395033f89dafb32754e5e156d1c6a01ef11ebd7f9b2dd093ae10a26e,95,malwarebazaar,2021-03-15

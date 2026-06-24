@@ -1,0 +1,348 @@
+================================================================================
+                    THREAT INTELLIGENCE SECURITY REPORT
+                              IOC Analysis Report
+================================================================================
+
+Report ID: TIR-2024-0847
+Generated: 2024-06-24 14:32:15 UTC
+Classification: CONFIDENTIAL
+Analyst: Automated Threat Detection System v2.3.1
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+This report documents indicators of compromise (IOCs) detected across network
+infrastructure and endpoint monitoring systems. Multiple malicious activities
+have been identified, including credential theft, C2 communications, and 
+data exfiltration attempts.
+
+Total IOCs Detected: 47
+Critical Severity: 8
+High Severity: 15
+Medium Severity: 24
+
+================================================================================
+1. MALICIOUS IP ADDRESSES
+================================================================================
+
+IP: 192.168.45.217
+Description: Command & Control (C2) server - Remote access trojan communications
+Port: 8443
+First Seen: 2024-06-18 09:22:14 UTC
+Last Seen: 2024-06-24 11:45:32 UTC
+ASN: AS64512 (Suspicious Infrastructure)
+Severity: CRITICAL
+Action: BLOCK - Implement firewall rule to deny all traffic
+
+IP: 10.0.52.88
+Description: Internal compromised workstation - lateral movement detected
+Infected Hosts: 5
+Protocol: SMB, RDP exploitation
+Severity: CRITICAL
+Action: ISOLATE - Disconnect from network and quarantine
+
+IP: 185.220.101.45
+Description: Known malware distribution server - Dridex banking trojan source
+Port: 443
+Reputation Score: 98/100 (Malicious)
+Severity: HIGH
+Action: BLOCK - Blacklist at gateway
+
+IP: 203.45.67.12
+Description: Data exfiltration endpoint - HTTPS tunneling detected
+Data Volume: 2.3 GB transferred
+Protocol: HTTPS with anomalous encryption
+Severity: CRITICAL
+Action: MONITOR & BLOCK
+
+IP: 172.16.0.55
+Description: Internal DHCP server compromised - rogue DHCP offering observed
+Affected Subnets: 172.16.0.0/16
+Severity: HIGH
+Action: REBUILD - Restore from clean backup
+
+================================================================================
+2. MALICIOUS DOMAINS & SUBDOMAINS
+================================================================================
+
+Domain: malicious-update-service.top
+Description: Phishing campaign landing page - credential harvesting
+Registrar: NameCheap (Fake registration)
+Registered: 2024-06-10
+DNS A Record: 45.33.32.156
+Severity: HIGH
+Associated IOC: URL, Email addresses
+
+Domain: secure-banking-portal.xyz
+Description: Credential theft via fake banking interface
+Whois: REDACTED (Privacy protection)
+SSL Certificate: Self-signed (Invalid)
+Severity: CRITICAL
+Action: NOTIFY affected users
+
+Subdomain: admin.internal-backup-server.com
+Description: C2 beacon check-in domain
+CNAME: c2.darknet.onion
+Severity: HIGH
+
+Domain: windows-defender-updates.tk
+Description: Trojan distribution masquerading as Microsoft security updates
+File Hosted: Emotet banking malware variant
+Severity: CRITICAL
+
+Domain: payroll-verification.info
+Description: Credential phishing targeting HR department
+Phishing Kit: Evilginx2
+Severity: HIGH
+
+================================================================================
+3. FILE HASHES (MALWARE)
+================================================================================
+
+MD5: 5d41402abc4b2a76b9719d911017c592
+SHA1: aab6a7d41a2c85e3fce21e8c00c3e34a
+SHA256: 2c26b46911185131006145dd0c1ae4a2
+Filename: explorer.exe (Masqueraded)
+Description: Mimikatz credential dumper variant
+Type: Executable
+Size: 1,247 KB
+Severity: CRITICAL
+Detection Rate: 42/71 AV engines
+Action: QUARANTINE & DELETE
+
+MD5: e4d909c290d0fb1ca068ffaddf22cbd0
+SHA256: fcde2b2edba56bf408601fb721fe9b5348e579f6b13d4ea8e5bec3f4a8f3b6e6
+Filename: windowsupdate.bat
+Description: Persistence script - Registry modification & autostart
+Type: Batch script
+Severity: HIGH
+Action: ANALYZE - Behavioral analysis required
+
+SHA256: 356a192b7913b04c54574d18c28d46e6395428ab
+Filename: svchost.exe (Suspicious)
+Description: Ransomware payload - Conti/LockBit variant
+Type: Windows PE executable
+Size: 856 KB
+Severity: CRITICAL
+Compile Time: 2024-06-20 13:45:22
+Action: ISOLATE & QUARANTINE
+
+MD5: 8277e0910d750195b448797616de3c9e
+Filename: rundll32_inj.dll
+Description: DLL injection module - Process hollowing detected
+Type: Dynamic Link Library
+Severity: HIGH
+Detected by: Sigma YARA rules (3 matches)
+
+SHA256: d4735fea8e8439fca1385cbf89cdde269cdb50512c2f2c4baea9e51b0e5190d8
+Filename: license.txt
+Description: Data exfiltration marker file
+Type: Text file containing credentials
+Severity: CRITICAL
+Contents: Encrypted (Base64 encoding detected)
+
+================================================================================
+4. EMAIL INDICATORS
+================================================================================
+
+Email: attacker@phishing-campaign.net
+Description: Sender of credential theft emails
+Campaign: "Urgent Security Update Required"
+Recipients: 847 internal users
+Click Rate: 23.4%
+Severity: CRITICAL
+
+Email: noreply@secure-update-notifications.xyz
+Description: Malicious email gateway - Emotet distribution
+Subject Pattern: "Your password expires in 24 hours"
+Severity: HIGH
+
+Email: it-support@company-helpdesk.tk
+Description: Business Email Compromise (BEC) impersonation
+Spoofed Domain: Masquerading as legitimate IT support
+Severity: CRITICAL
+Compromised Account: it-support@company.com
+
+Email: invoice@payment-processing-secure.info
+Description: Invoice fraud campaign - Financial theft
+Amount Attempted: $450,000 (USD)
+Severity: HIGH
+
+================================================================================
+5. URLS & FILE PATHS
+================================================================================
+
+URL: http://malicious-update-service.top/explorer.exe
+Description: Direct malware download link
+HTTP Status: 200 OK
+File Size: 1.2 MB
+Severity: CRITICAL
+
+URL: https://secure-banking-portal.xyz/login/auth.php?session=32847
+Description: Phishing redirect with session hijacking
+SSL Certificate: INVALID - Self-signed
+Severity: CRITICAL
+
+File Path: C:\Users\[Username]\AppData\Roaming\Microsoft\malware.exe
+Description: Trojan persistence location - Run registry referenced
+Frequency: Found on 12 endpoints
+Severity: HIGH
+
+File Path: %APPDATA%\Windows\System32\drivers\etc\hosts
+Description: Modified hosts file for DNS hijacking
+Target: google.com -> 192.168.45.217
+Severity: CRITICAL
+
+URL: ftp://backup.legacy-server.internal/employee_database.sql
+Description: Unsecured data repository - Potential exfiltration source
+Access Logs: Multiple failed login attempts
+Severity: HIGH
+
+================================================================================
+6. REGISTRY KEYS (PERSISTENCE MECHANISMS)
+================================================================================
+
+Registry: HKLM\Software\Microsoft\Windows\CurrentVersion\Run
+Value: "WindowsUpdate" = "C:\temp\malware.exe"
+Description: Autostart persistence mechanism
+Severity: CRITICAL
+Action: REMOVE
+
+Registry: HKCU\Software\Classes\shell\open\command
+Value: "(Default)" = "powershell.exe -nop -w hidden -enc [Base64]"
+Description: File association hijacking - Execution policy bypass
+Severity: HIGH
+
+Registry: HKLM\Software\Policies\Microsoft\Windows\Wininit
+Value: "EnableDiagnosticDataCollection" = 0x00000000
+Description: Diagnostic data collection disabled - Manual tampering
+Severity: MEDIUM
+
+Registry: HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings
+Value: "ProxyServer" = "192.168.45.217:8080"
+Description: Proxy redirection for MITM attacks
+Severity: CRITICAL
+
+================================================================================
+7. NETWORK INDICATORS
+================================================================================
+
+Port 445: SMB/CIFS - Brute force attempts detected
+Source IPs: 185 unique addresses
+Failed Attempts: 12,847
+Duration: 2024-06-18 to 2024-06-23
+Severity: HIGH
+
+Port 3389 (RDP): Weak credentials login success
+Username: Administrator
+Successful Logins: 4
+From: 192.168.45.217
+Severity: CRITICAL
+
+Port 53 (DNS): DNS tunneling detected
+Queries to: malicious-update-service.top (847 queries)
+Data Volume: 2.1 MB exfiltrated
+Severity: HIGH
+
+Port 25 (SMTP): Spam relay activity
+Emails Sent: 12,341
+Destination: External spam networks
+Severity: MEDIUM
+
+Port 8443: HTTPS Command & Control
+Data Flow: Bidirectional encrypted traffic
+Volume: 450 MB over 6 days
+Severity: CRITICAL
+
+================================================================================
+8. USER ACCOUNTS & CREDENTIALS
+================================================================================
+
+Username: admin_backup
+Description: Privilege escalation via abandoned account
+Last Login: Never (account created 2024-06-17)
+Group Membership: Domain Admins, Enterprise Admins
+Severity: CRITICAL
+
+Username: service_sql_db
+Description: Service account credentials found in plaintext config file
+Password Age: 847 days
+MFA Enabled: No
+Severity: HIGH
+
+Username: tempuser_contractor
+Description: Inactive contractor account - unauthorized access detected
+Login: 2024-06-23 03:45:12 UTC (Outside business hours)
+Source IP: 185.220.101.45
+Severity: CRITICAL
+
+================================================================================
+9. ATTACK TIMELINE
+================================================================================
+
+2024-06-10 12:00 UTC
+Event: Phishing campaign initiated - 1,200 emails sent
+Action: Users begin clicking malicious links
+
+2024-06-12 08:30 UTC
+Event: First stage malware execution detected (explorer.exe)
+Systems Affected: 34 endpoints
+
+2024-06-14 14:15 UTC
+Event: Lateral movement via SMB - exploitation of EternalBlue
+Propagation: 156 new infections
+
+2024-06-18 09:22 UTC
+Event: C2 beaconing to 192.168.45.217:8443 commences
+Data Exfiltration: Begins
+
+2024-06-23 16:45 UTC
+Event: Ransomware deployment initiated
+Files Encrypted: ~450,000 files
+Ransom Demand: 2.5 BTC (approximately $98,000 USD)
+
+2024-06-24 08:00 UTC
+Event: Manual detection and incident response initiated
+
+================================================================================
+10. RECOMMENDATIONS & REMEDIATION
+================================================================================
+
+IMMEDIATE ACTIONS (24 hours):
+1. Block all identified malicious IPs at perimeter firewalls
+2. Quarantine infected endpoints (12 confirmed systems)
+3. Reset all privileged account passwords
+4. Disable legacy protocols (SMBv1, unencrypted RDP)
+5. Notify affected users of potential credential compromise
+6. Engage external incident response team
+7. Isolate backup systems to prevent encryption
+
+SHORT-TERM ACTIONS (1 week):
+1. Full network forensics and IOC hunting
+2. Patch all systems (EternalBlue vulnerabilities)
+3. Implement EDR (Endpoint Detection & Response) solutions
+4. Enable MFA on all critical accounts
+5. Review and secure all backup systems
+6. Update SIEM correlation rules with new IOCs
+7. Conduct user awareness training on phishing
+
+LONG-TERM ACTIONS (1 month):
+1. Network segmentation implementation
+2. Zero-trust architecture migration
+3. Enhanced monitoring and detection capabilities
+4. Incident response plan updates
+5. Regular penetration testing program
+6. Implement DNS security (DNS sinkholing)
+7. Deploy CASB for cloud application monitoring
+
+================================================================================
+END OF REPORT
+================================================================================
+
+Report Confidence Level: HIGH (95%)
+Data Sources: Network IDS, Endpoint Detection, SIEM, Threat Intelligence Feeds
+Next Review: 2024-06-25 14:32:15 UTC
+
+For questions or additional analysis, contact: security@company.com
+Classification: CONFIDENTIAL - Internal Use Only

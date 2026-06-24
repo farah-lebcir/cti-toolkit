@@ -1,0 +1,6 @@
+type,value,feed,first_seen,days_old,original_score,current_score,status
+ip,185.220.101.1,abuseipdb,2023-01-15,1256,87.0,43.5,SUSPICIOUS
+ip,91.109.190.12,misp,2022-06-10,1475,92.0,46.0,SUSPICIOUS
+domain,evil-c2.net,misp,2023-01-20,1251,82.0,49.2,SUSPICIOUS
+domain,darkpayload.io,misp,2024-11-05,596,74.0,44.4,SUSPICIOUS
+malware,bd22ac4b395033f89dafb32754e5e156d1c6a01ef11ebd7f9b2dd093ae10a26e,malwarebazaar,2021-03-15,1927,95.0,95.0,MALICIOUS

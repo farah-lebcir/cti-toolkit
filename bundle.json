@@ -1,0 +1,397 @@
+{
+  "type": "bundle",
+  "id": "bundle--d7a52232-452a-4d79-9d2f-e6cd86922722",
+  "objects": [
+    {
+      "type": "indicator",
+      "id": "indicator--96bb8b63-1d63-40e8-8759-ffcd32c6f8ac",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "http://malicious-update-service.top/explorer.exe",
+      "pattern": "[url:value = 'http://malicious-update-service.top/explorer.exe']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "url",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "url",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--d1c9776e-c388-4cfe-8a23-ba48721cce39",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "https://secure-banking-portal.xyz/login/auth.php?session=32847",
+      "pattern": "[url:value = 'https://secure-banking-portal.xyz/login/auth.php?session=32847']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "url",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "url",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--999e664e-9ec3-4c88-b9e7-7f3a238acd6f",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "185.220.101.45",
+      "pattern": "[ipv4-addr:value = '185.220.101.45']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "ip",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "ip",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--52daf2b2-d848-4f4a-8cdd-048ae4aa8815",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "203.45.67.12",
+      "pattern": "[ipv4-addr:value = '203.45.67.12']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "ip",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "ip",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--756bbfcc-2375-4a29-9841-f0715a25d6ce",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "45.33.32.156",
+      "pattern": "[ipv4-addr:value = '45.33.32.156']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "ip",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "ip",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--e469795e-fffc-4f69-aff2-023233a734c0",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "admin.internal-backup-server.com",
+      "pattern": "[domain-name:value = 'admin.internal-backup-server.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "domain",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "domain",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--ca8b80ab-9b24-4b52-8bea-bb3439d2f0ed",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "company.com",
+      "pattern": "[domain-name:value = 'company.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "domain",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "domain",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--fd4e3423-454d-425e-9a99-fa9672fef3ef",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "google.com",
+      "pattern": "[domain-name:value = 'google.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "domain",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "domain",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--2b6879d4-fecc-47b5-9983-e5fac47be6e9",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "phishing-campaign.net",
+      "pattern": "[domain-name:value = 'phishing-campaign.net']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "domain",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "domain",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--d945e3f2-42a5-4eaa-a121-991f0a261e4f",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "d4735fea8e8439fca1385cbf89cdde269cdb50512c2f2c4baea9e51b0e5190d8",
+      "pattern": "[file:hashes.'SHA256' = 'd4735fea8e8439fca1385cbf89cdde269cdb50512c2f2c4baea9e51b0e5190d8']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--e3fac08a-d809-4643-82b8-f62a7183f33a",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "fcde2b2edba56bf408601fb721fe9b5348e579f6b13d4ea8e5bec3f4a8f3b6e6",
+      "pattern": "[file:hashes.'SHA256' = 'fcde2b2edba56bf408601fb721fe9b5348e579f6b13d4ea8e5bec3f4a8f3b6e6']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--53736a5e-3610-4987-8ba9-b494fe1a84c4",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "356a192b7913b04c54574d18c28d46e6395428ab",
+      "pattern": "[file:hashes.'SHA256' = '356a192b7913b04c54574d18c28d46e6395428ab']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--394397b0-34e8-4906-98e7-a61eedc163b8",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "2c26b46911185131006145dd0c1ae4a2",
+      "pattern": "[file:hashes.'SHA256' = '2c26b46911185131006145dd0c1ae4a2']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--90de80ee-8b4b-469c-b75c-d52d33e5c572",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "5d41402abc4b2a76b9719d911017c592",
+      "pattern": "[file:hashes.'SHA256' = '5d41402abc4b2a76b9719d911017c592']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--2d0d8d65-97f1-4d08-9a73-38e7e5a9acf9",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "8277e0910d750195b448797616de3c9e",
+      "pattern": "[file:hashes.'SHA256' = '8277e0910d750195b448797616de3c9e']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--3226a216-93f6-4f36-83bd-f33566a09e24",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "aab6a7d41a2c85e3fce21e8c00c3e34a",
+      "pattern": "[file:hashes.'SHA256' = 'aab6a7d41a2c85e3fce21e8c00c3e34a']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    },
+    {
+      "type": "indicator",
+      "id": "indicator--8b0d388d-ec02-4919-aa38-56fcf6af7036",
+      "spec_version": "2.1",
+      "created": "2026-06-24",
+      "modified": "2026-06-24T14:38:19Z",
+      "name": "e4d909c290d0fb1ca068ffaddf22cbd0",
+      "pattern": "[file:hashes.'SHA256' = 'e4d909c290d0fb1ca068ffaddf22cbd0']",
+      "pattern_type": "stix",
+      "valid_from": "2026-06-24",
+      "labels": [
+        "malware",
+        "suspicious-activity"
+      ],
+      "confidence": 50,
+      "extensions": {
+        "extension-definition--threatguard": {
+          "feed": "unknown",
+          "ioc_type": "malware",
+          "score": 50.0
+        }
+      }
+    }
+  ]
+}
